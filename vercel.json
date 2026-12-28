@@ -1,0 +1,6 @@
+{
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "cp ocean.py web/ocean.py",
+  "outputDirectory": "web"
+}

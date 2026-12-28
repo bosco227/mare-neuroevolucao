@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maré · Laboratório de neuroevolução</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#07141f;color:#ebfafb;font:16px system-ui,sans-serif;--green:#5df4ce}
+main{width:min(1200px,94%);margin:4vh auto}header,footer,nav,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:32px;margin:0;letter-spacing:2px}header,footer{color:#a5bfcd;margin:24px 0}header b{color:white}
+a{color:var(--green);margin-left:auto}section{display:grid;grid-template-columns:minmax(0,1fr) 278px;gap:20px}
+canvas{display:block;width:100%}#sea{background:radial-gradient(ellipse at 30% 30%,#104451,#082438);cursor:crosshair;border:1px solid #23424f;border-radius:14px}
+aside{background:#102432;padding:22px;border-radius:16px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.row{justify-content:space-between}strong{font-size:40px}small{font-weight:700;letter-spacing:2px;color:var(--green)}
+progress{width:100%;height:9px;accent-color:var(--green)}nav{margin:18px 0}button{font:600 15px system-ui;color:white;background:#163243;padding:12px 16px;border:none;border-radius:9px;cursor:pointer}button:hover{filter:brightness(1.25)}#pause{background:var(--green);color:#082438;min-width:110px}
+#status{color:#abc8d6;font-size:14px}#status:empty{display:none}#avg,.mint{color:var(--green)}#best,.gold{color:#ffd073}
+.legend{margin-left:auto;font-size:14px}footer{font-size:14px}#chart{height:130px}
+@media(max-width:930px){section{grid-template-columns:1fr}.legend{margin:0}aside{gap:10px}main{margin:10px auto}header{margin:12px 0}nav{gap:6px}button{padding:10px}header span{font-size:14px}}
+</style>
+<main>
+<header><h1><span class="mint">≋</span> <b>MARÉ</b></h1><span>Laboratório de neuroevolução</span>
+<div class="legend"><span class="mint">●</span> Peixes　<span style="color:#ff796f">●</span> Predadores　<span class="gold">●</span> Nutrientes</div></header>
+<section>
+<div><canvas id="sea" width="1660" height="1060" aria-label="Aquário interativo"></canvas>
+<nav><button id="pause">Pausar</button><button id="speed">1×</button><button id="reset">Reiniciar</button><button id="save">Exportar CSV</button></nav>
+<div id="status" role="status">Carregando Python e preparando o aquário…</div></div>
+<aside>
+<div><small>GERAÇÃO</small><div class="row"><strong id="gen">001</strong><span id="live"></span></div><progress max="450" value="0"></progress></div>
+<div class="row"><span id="pred">Predadores</span><div><button id="minus" aria-label="Remover predador">−</button> <button id="plus" aria-label="Adicionar predador">+</button></div></div>
+<div class="row">Alimentos coletados <b id="meals">0</b></div>
+<b>Pontuação por geração</b><canvas id="chart" width="460" height="260"></canvas>
+<div class="row"><span id="avg">Média —</span><span id="best">Melhor —</span></div>
+</aside></section>
+<footer>Os peixes herdam os pesos das redes neurais dos mais bem pontuados a cada geração.<a href="https://github.com/bosco227/mare-neuroevolucao">Código no GitHub ↗</a></footer>
+</main>
+<script src="app.js"></script>
+</html>
