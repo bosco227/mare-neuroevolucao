@@ -1,10 +1,14 @@
 # Maré 🐟
 
+**[Abrir a demonstração no navegador](https://mare-neuroevolucao.vercel.app/)**
+
+A versão web usa o mesmo motor Python do aplicativo desktop. O Pyodide carrega pela internet e roda em um Web Worker. Cada visitante tem sua própria simulação, que pausa quando a aba fica oculta. Use os botões na tela e exporte o CSV antes de recarregar a página. Os atalhos de teclado abaixo são da versão desktop.
+
 **Como um cardume muda quando cada geração herda as decisões dos peixes mais bem-sucedidos?** Maré é um simulador interativo de neuroevolução em Python e Pygame CE. O usuário controla o ambiente e observa como a seleção altera as estratégias de navegação.
 
 ![Simulação na geração 13 com o histórico de pontuação](preview.png)
 
-## Executar
+## Executar no computador
 
 Use Python 3.11 ou superior com suporte ao pygame-ce. Ambiente testado em Windows com Python 3.14.5. Na pasta do projeto, execute no PowerShell
 
@@ -69,4 +73,5 @@ for generation, average, best, alive, *_ in model.history:
 ```
 
 A janela usa 1200 × 740 pixels. A simulação atravessa bordas, mas os sensores medem distâncias diretas na tela. A taxa de reprodução depende do desempenho do computador.
+
 
